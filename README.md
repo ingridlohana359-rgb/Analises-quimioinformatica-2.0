@@ -1,48 +1,84 @@
-#  Pipeline de Triagem Quimioinformática (Versão 2.0)
+# Cheminformatics Virtual Screening Pipeline (Version 2.0)
 
-> Pipeline computacional avançado para triagem virtual de fármacos, análise ADMET, filtragem físico-química e geração de relatórios executivos em Python.
+> A modular Python pipeline for virtual drug screening, ADMET analysis, physicochemical filtering, and automated Excel reporting.
 
----
+## About the project
 
-##  Sobre o Projeto
-Este repositório (`Analises-quimioinformatica-2.0`) representa a evolução natural e o refinamento do projeto original. Enquanto a **Versão 1.0** estabeleceu o marco inicial com painéis executivos funcionais e triagem inicial de compostos, a **Versão 2.0** eleva o rigor científico e a robustez de engenharia de software ao introduzir:
-* **Validação Rigorosa de SMILES** (tratamento inteligente de conectividade e formas cânonicas).
-* **Filtros Farmacológicos Avançados** (TPSA, QED, Regra de Veber e parâmetros ADMET).
-* **Rastreabilidade de Excluídos** (registro transparente dos compostos reprovados e justificativas dos critérios de corte).
-* **Arquitetura Modular** com testes unitários alinhados e automação de planilhas e relatórios.
+This repository is the evolution of my original cheminformatics screening project. Version 1.0 established the first functional executive dashboards and compound screening. Version 2.0 raises the scientific rigor and software-engineering robustness by introducing:
 
----
+- **Strict SMILES validation** — careful handling of connectivity and canonical forms, validated with RDKit
+- **Advanced pharmacological filters** — TPSA, QED, Veber's rule, and ADMET parameters
+- **Traceability of excluded compounds** — transparent records of rejected molecules and the reasons for each exclusion
+- **Modular architecture** — core modules in `src/`, unit tests in `tests/`, and automated spreadsheet and report generation
 
-##  Evolução: Da Versão 1.0 para a Versão 2.0
+## What changed from version 1.0 to 2.0
 
-| Requisito / Componente | Versão 1.0 | Versão 2.0 (Atual) |
-| :--- | :--- | :--- |
-| **Arquitetura do Código** | Scripts lineares de consolidação inicial | Arquitetura modularizada (`src/`, testes e scripts desacoplados) |
-| **Validação de Moléculas** | Extração direta sem checagem de atributos | Correção do mapeamento PubChem (`ConnectivitySMILES` vs `CanonicalSMILES`) e validação via RDKit |
-| **Parâmetros Físico-Químicos** | Foco básico em Peso Molecular e LogP | Inclusão robusta de **TPSA**, **QED** (Drug-likeness) e **Regra de Veber** |
-| **Tratamento de Excluídos** | Apenas compostos aprovados exibidos | **Rastreabilidade completa**: salvamento e registro de moléculas reprovadas com os motivos da exclusão |
-| **Apresentação de Resultados** | Dashboard Executivo inicial com KPIs | Dashboard Executivo aprimorado, colunas ajustadas e tratamento contra conflitos de tipo no Excel (`openpyxl`) |
+| Component | Version 1.0 | Version 2.0 (current) |
+| --- | --- | --- |
+| Code architecture | Linear consolidation scripts | Modular architecture (`src/`, tests, and decoupled scripts) |
+| Molecule validation | Direct extraction without attribute checks | Fixed PubChem mapping (`ConnectivitySMILES` vs. `CanonicalSMILES`) and RDKit validation |
+| Physicochemical parameters | Basic focus on molecular weight and LogP | Robust inclusion of **TPSA**, **QED** (drug-likeness), and **Veber's rule** |
+| Excluded compounds | Only approved compounds shown | **Full traceability**: rejected molecules are saved with their exclusion reasons |
+| Results presentation | Initial executive dashboard with KPIs | Improved executive dashboard, adjusted columns, and Excel type-conflict handling (`openpyxl`) |
 
----
+## Technologies
 
-## Tecnologias Utilizadas
-* **Python 3** — Linguagem principal do pipeline
-* **RDKit** — Química computacional, descritores e validação estrutural
-* **PubChemPy** — Consulta e integração com a base de dados do PubChem
-* **Pandas** — Manipulação, filtragem e estruturação de datasets ADMET
-* **OpenPyXL** — Automação e estilização corporativa de dashboards em Excel
-* **GitHub** — Versionamento e histórico de código
+- **Python 3** — main pipeline language
+- **RDKit** — cheminformatics, descriptors, and structural validation
+- **PubChemPy** — querying and integration with the PubChem database
+- **Pandas** — manipulation, filtering, and structuring of ADMET datasets
+- **OpenPyXL** — automation and styling of Excel dashboards
 
----
+## Installation
 
-##  Estrutura do Repositório
+```bash
+git clone https://github.com/ingridlohana359-rgb/Analises-quimioinformatica-2.0.git
+cd Analises-quimioinformatica-2.0
+pip install -r requirements.txt
+```
+
+## How to run
+
+Run the full pipeline from the repository root:
+
+```bash
+python executar_pipeline.py
+```
+
+To regenerate the executive Excel/PDF report (version 2.0):
+
+```bash
+python gerar_relatorio_pdf_excel_v2.py
+```
+
+Generated dashboards, reports, and logs of excluded compounds are written to `outputs/`.
+
+<!-- Before publishing, check: if the pipeline needs a specific input file or
+     command-line argument, add one small worked example here, for example the
+     input format (compound names / SMILES) and a screenshot or table of the
+     resulting dashboard. A results figure is the single most persuasive
+     addition for a reader who has never run the code. -->
+
+## Repository structure
+
 ```text
 Analises-quimioinformatica-2.0/
-├── data/                    # Datasets de entrada e bases moleculares
-├── outputs/                 # Dashboards Excel (.xlsx) e relatórios gerados (incluindo logs de excluídos)
-├── src/                     # Módulos centrais do pipeline quimioinformático
-├── tests/                   # Casos de teste automatizados
-├── executar_pipeline.py     # Script mestre de execução do fluxo completo
-├── gerar_relatorio_pdf_excel_v2.py # Script gerador do dashboard executivo v2.0
-├── requirements.txt         # Dependências do projeto
-└── README.md                # Documentação oficial
+├── outputs/                           # Excel dashboards (.xlsx), reports, and exclusion logs
+├── src/                               # Core cheminformatics pipeline modules
+├── tests/                             # Automated test cases
+├── executar_pipeline.py               # Main script: runs the full workflow
+├── gerar_relatorio_pdf_excel_v2.py    # Generates the v2.0 executive dashboard/report
+├── requirements.txt                   # Project dependencies
+├── LICENSE                            # MIT License
+└── README.md                          # This documentation
+```
+
+## Author
+
+**Ingrid Lohana** — Biological Sciences undergraduate working toward a master's degree in Computational Biology, with research interests in genomics, transcriptomics, and cheminformatics.
+
+GitHub: [@ingridlohana359-rgb](https://github.com/ingridlohana359-rgb)
+
+## License
+
+This project is licensed under the MIT License. See [LICENSE](LICENSE) for details.
